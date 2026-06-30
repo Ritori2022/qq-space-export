@@ -2,6 +2,26 @@
 
 一个功能完整的QQ空间说说数据导出工具集，支持自动化批量导出、断点续传、数据合并等功能。
 
+> 💡 **推荐优先尝试 API 直连版** [`qzone_api_export.js`](qzone_api_export.js)：一段浏览器控制台脚本，
+> 不依赖 Selenium / ChromeDriver，直接调用 QQ空间内部接口分页拉取，**更快、更稳、字段更全**
+> （含评论、点赞、定位）。下方的 Python (Selenium) 方案适合需要自动化驱动浏览器的场景。
+
+## ⚡ 方法一：API 直连版（推荐，无需 Selenium）
+
+原理：QQ空间内部接口 `emotion_cgi_msglist_v6` 支持分页返回完整说说 JSON。
+在已登录的页面中带上登录 cookie 与 `g_tk` 签名即可直接拉取，无需模拟滚动翻页。
+
+**使用步骤：**
+
+1. 浏览器登录自己的 QQ空间 `https://user.qzone.qq.com/你的QQ号`
+2. 按 `F12` → 打开 `Console` 控制台
+3. 复制 [`qzone_api_export.js`](qzone_api_export.js) 全部内容，粘贴回车
+4. 跑完自动下载 `qzone_shuoshuo_backup.json`
+
+**特性：** 自动算 `g_tk`/识别 `uin` · 限频自动退避重试 · 进度存入 `window.__qzoneBackup` 支持断点续传 · 中断也会下载已抓数据。
+
+> 仅在你自己的浏览器本地运行，读取 cookie 只用于本地计算签名，不会外传；请仅用于导出自己账号的数据。
+
 ## ✨ 功能特点
 
 - 🚀 **全自动导出**：自动登录、识别iframe结构、智能翻页
@@ -15,7 +35,8 @@
 ## 📁 项目结构
 
 ```
-├── qq_space_export.py          # 主导出脚本
+├── qzone_api_export.js         # ⚡ API直连导出（浏览器控制台，推荐）
+├── qq_space_export.py          # 主导出脚本（Selenium）
 ├── qq_space_export_resume.py   # 断点续传脚本  
 ├── merge_qq_data.py            # 数据合并工具
 ├── requirements.txt            # 依赖包列表
